@@ -1,0 +1,687 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: inherit;
+}
+
+html {
+  font-size: 62.5%;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 400;
+  min-height: 100vh;
+  color: #333;
+  background-image: linear-gradient(to top left, #753682 0%, #bf2e34 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+}
+
+/* ================= LAYOUT ================= */
+
+main {
+  position: relative;
+  width: 100rem;
+  max-width: 100%;
+  height: 60rem;
+  background-color: rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(200px);
+  box-shadow: 0 3rem 5rem rgba(0, 0, 0, 0.25);
+  border-radius: 9px;
+  overflow: hidden;
+  display: flex;
+  border: 4px solid #39181b;
+}
+
+/* ================= PLAYER ================= */
+
+.player {
+  flex: 50%;
+  padding: 6rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: all 0.75s;
+  position: relative;
+  background-color: rgba(255, 255, 255, 0.06);
+  border-radius: 6px;
+}
+
+/* ================= TEXT ================= */
+
+.name {
+  font-size: 3.5rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 300;
+  margin-bottom: 1rem;
+}
+
+.score {
+  font-size: 7rem;
+  font-weight: 300;
+  color: #c7365f;
+  margin-bottom: auto;
+}
+
+/* ================= ACTIVE PLAYER ================= */
+
+.player--active {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.85),
+    rgba(255, 255, 255, 0.6)
+  );
+  box-shadow:
+    0 1.5rem 3rem rgba(199, 54, 95, 0.12),
+    0 0.6rem 1.5rem rgba(0, 0, 0, 0.08);
+  transform: translateY(-0.4rem) scale(1.01);
+}
+
+/* Accent stripe for the active player */
+.player--active::before {
+  content: '';
+  position: absolute;
+  left: 0.8rem;
+  top: 2.5rem;
+  bottom: 2.5rem;
+  width: 6px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #ff9aa2 0%, #c7365f 100%);
+  box-shadow: 0 0.8rem 1.6rem rgba(199, 54, 95, 0.18);
+}
+
+@media (min-width: 901px) {
+  /* Desktop only: move accent stripe to right for Player 2 */
+  .player:nth-of-type(2).player--active::before {
+    left: auto;
+    right: 0.8rem;
+  }
+}
+
+/* Subdue inactive players to increase contrast */
+.player:not(.player--active):not(.player--winner) {
+  filter: grayscale(25%) contrast(0.95);
+  opacity: 0.92;
+  transform: scale(0.995);
+}
+
+.player--active .name {
+  font-weight: 700;
+}
+
+.player--active .score {
+  font-weight: 400;
+}
+
+.player--active .current {
+  opacity: 1;
+  transform: translateY(-0.3rem) scale(1.02);
+  box-shadow: 0 2rem 4rem rgba(199, 54, 95, 0.18);
+}
+
+/* ================= CURRENT BOX ================= */
+
+.current {
+  background: linear-gradient(90deg, #ff7b9c 0%, #c7365f 100%);
+  opacity: 0.95;
+  border-radius: 9px;
+  color: #fff;
+  width: 70%;
+  padding: 2rem;
+  text-align: center;
+  transition: all 0.75s;
+  box-shadow: 0 1rem 2.5rem rgba(199, 54, 95, 0.12);
+}
+
+.current-label {
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  font-size: 1.6rem;
+  color: #ddd;
+}
+
+.current-score {
+  font-size: 3.2rem;
+}
+
+/* ================= WINNING SCORE ================= */
+
+.winning-score {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 0.5rem;
+  font-size: 2.4rem;
+  color: #fff;
+  background-color: rgba(111, 32, 55, 0.9);
+  padding: 1rem 2rem;
+  border-radius: 9px;
+  box-shadow: 0 2rem 5rem rgba(0, 0, 0, 0.3);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin: 0;
+  z-index: 10;
+}
+
+/* ================= BUTTONS ================= */
+
+.btn {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #444;
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(10px);
+  border: none;
+  font-family: inherit;
+  font-size: 1.6rem;
+  text-transform: uppercase;
+  cursor: pointer;
+  font-weight: 400;
+  padding: 0.8rem 2.5rem;
+  border-radius: 50rem;
+  box-shadow: 0 1.75rem 3.5rem rgba(0, 0, 0, 0.1);
+  transition: all 0.2s;
+}
+
+.btn::first-letter {
+  font-size: 2.2rem;
+  margin-right: 0.6rem;
+}
+
+.btn:hover {
+  background: rgba(255, 255, 255, 0.8);
+  transform: translateX(-50%) scale(1.05);
+}
+
+.btn:active {
+  transform: translateX(-50%) scale(0.98);
+}
+
+/* Desktop positions (UNCHANGED) */
+
+.btn--new {
+  top: 7rem;
+}
+
+.btn--roll {
+  top: 38rem;
+}
+
+.btn--hold {
+  top: 44.5rem;
+}
+
+.btn--rules {
+  top: 50.5rem;
+  background: rgba(199, 54, 95, 0.7);
+  color: #fff;
+}
+
+/* ================= DICE ================= */
+
+.dice {
+  position: absolute;
+  left: 50%;
+  top: 16rem;
+  transform: translateX(-50%);
+  height: 10rem;
+  box-shadow: 0 2rem 5rem rgba(0, 0, 0, 0.2);
+}
+
+/* ================= WINNER ================= */
+
+.player--winner {
+  background-color: #2f2f2f;
+}
+
+.player--winner .name {
+  font-weight: 700;
+  color: #c7365f;
+}
+
+/* ================= RULES MODAL ================= */
+
+.rules-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 20px;
+}
+
+.rules-modal.hidden {
+  display: none;
+}
+
+.rules-content {
+  background: white;
+  border-radius: 12px;
+  padding: 3rem;
+  max-width: 600px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 5rem 10rem rgba(0, 0, 0, 0.3);
+  position: relative;
+  animation: slideIn 0.3s ease-in-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.rules-close {
+  position: absolute;
+  top: 1rem;
+  right: 1.5rem;
+  background: none;
+  border: none;
+  font-size: 3rem;
+  cursor: pointer;
+  color: #333;
+  padding: 0;
+  width: 3rem;
+  height: 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.rules-close:hover {
+  color: #c7365f;
+  transform: scale(1.2);
+}
+
+.rules-title {
+  font-size: 2.8rem;
+  color: #333;
+  margin-bottom: 2rem;
+  text-align: center;
+  font-weight: 700;
+}
+
+.rules-list {
+  list-style: none;
+  font-size: 1.6rem;
+  line-height: 1.8;
+  color: #444;
+}
+
+.rules-list li {
+  margin-bottom: 1.5rem;
+  padding-left: 2.5rem;
+  position: relative;
+}
+
+.rules-list li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: #c7365f;
+  font-weight: 700;
+  font-size: 1.8rem;
+}
+
+.rules-list strong {
+  color: #c7365f;
+  font-weight: 700;
+}
+
+/* ================= UTIL ================= */
+
+.hidden {
+  display: none;
+}
+
+/* ================= TABLET ================= */
+
+@media (max-width: 900px) {
+  main {
+    height: 55rem;
+  }
+
+  .player {
+    padding: 4rem;
+  }
+
+  .name {
+    font-size: 3rem;
+  }
+
+  .score {
+    font-size: 6rem;
+  }
+
+  .btn--roll {
+    top: 35rem;
+  }
+
+  .btn--hold {
+    top: 41rem;
+  }
+
+  .btn--rules {
+    top: 47rem;
+  }
+
+  .dice {
+    height: 9rem;
+  }
+
+  .rules-content {
+    padding: 2.5rem;
+  }
+
+  .rules-title {
+    font-size: 2.4rem;
+  }
+
+  .rules-list {
+    font-size: 1.5rem;
+  }
+}
+
+/* ================= MOBILE FIX ================= */
+
+@media (max-width: 600px) {
+  main {
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    border: none;
+    border-radius: 0;
+  }
+
+  .player {
+    width: 100%;
+    padding: 2rem 1.5rem;
+    flex: 1;
+    justify-content: space-around;
+  }
+
+  .name {
+    font-size: 2.2rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .score {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .current {
+    width: 80%;
+    padding: 1.5rem;
+    border-radius: 8px;
+  }
+
+  .current-label {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .current-score {
+    font-size: 2.4rem;
+  }
+
+  /* Winning Score Mobile - Smaller & Better Positioned */
+
+  .winning-score {
+    position: fixed;
+    top: 0.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 1rem;
+    padding: 0.8rem 1.2rem;
+    border-radius: 10px;
+    z-index: 30;
+    background-color: rgba(199, 54, 95, 0.95);
+    box-shadow: 0 2rem 4rem rgba(0, 0, 0, 0.3);
+    white-space: nowrap;
+  }
+
+  /* Control Section at Bottom */
+
+  .btn {
+    position: relative;
+    background: none;
+    top: auto;
+    left: auto;
+    transform: none;
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    color: white;
+    background: linear-gradient(
+      135deg,
+      rgba(199, 54, 95, 0.8),
+      rgba(255, 123, 156, 0.8)
+    );
+    font-size: 1.2rem;
+    padding: 1rem 1.5rem;
+    margin: 0.6rem 0.5rem;
+    border-radius: 8px;
+    box-shadow: 0 2rem 4rem rgba(0, 0, 0, 0.2);
+  }
+
+  .btn:hover {
+    background: linear-gradient(
+      135deg,
+      rgba(199, 54, 95, 0.95),
+      rgba(255, 123, 156, 0.95)
+    );
+    transform: scale(1.03);
+  }
+
+  .btn:active {
+    transform: scale(0.97);
+  }
+
+  /* Control Container */
+  main::after {
+    content: '';
+    display: block;
+    flex: 1;
+  }
+
+  /* Buttons Container */
+  .btn--new {
+    position: fixed;
+    bottom: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 20;
+    width: 90%;
+    max-width: 300px;
+    background: linear-gradient(135deg, #4caf50, #45a049);
+    border: 2px solid #45a049;
+    padding: 1.2rem 1.5rem;
+  }
+
+  .btn--new:hover {
+    background: linear-gradient(135deg, #45a049, #3d8b40);
+  }
+
+  .btn--roll {
+    position: fixed;
+    bottom: 8.5rem;
+    left: 1rem;
+    z-index: 20;
+    width: calc(50% - 1.5rem);
+    background: linear-gradient(
+      135deg,
+      rgba(199, 54, 95, 0.85),
+      rgba(255, 123, 156, 0.85)
+    );
+    transform: none;
+  }
+
+  .btn--hold {
+    position: fixed;
+    bottom: 8.5rem;
+    right: 1rem;
+    z-index: 20;
+    width: calc(50% - 1.5rem);
+    background: linear-gradient(
+      135deg,
+      rgba(199, 54, 95, 0.85),
+      rgba(255, 123, 156, 0.85)
+    );
+    transform: none;
+  }
+
+  .btn--rules {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    z-index: 40;
+    left: auto;
+    bottom: auto;
+    transform: none;
+    width: 55px;
+    height: 55px;
+    padding: 0;
+    border-radius: 50%;
+    background: rgba(111, 32, 55, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+  }
+
+  .btn--rules:hover {
+    background: rgba(199, 54, 95, 0.95);
+  }
+
+  /* Mobile Dice */
+  .dice {
+    position: fixed;
+    top: 77%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    height: 7rem;
+    z-index: 10;
+  }
+
+  /* Rules Modal Mobile */
+  .rules-content {
+    padding: 2rem;
+    max-width: 95%;
+    max-height: 85vh;
+    border-radius: 15px;
+  }
+
+  .rules-title {
+    font-size: 1.8rem;
+    margin-bottom: 1.2rem;
+    margin-top: 1rem;
+  }
+
+  .rules-list {
+    font-size: 1.3rem;
+    line-height: 1.7;
+  }
+
+  .rules-list li {
+    margin-bottom: 0.8rem;
+    padding-left: 2rem;
+  }
+
+  .rules-close {
+    font-size: 2rem;
+    top: 0.8rem;
+    right: 0.8rem;
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+}
+
+/* ================= SMALL MOBILE ================= */
+
+@media (max-width: 400px) {
+  html {
+    font-size: 54%;
+  }
+
+  .name {
+    font-size: 2rem;
+  }
+
+  .score {
+    font-size: 3rem;
+  }
+
+  .current {
+    width: 75%;
+    padding: 1.2rem;
+  }
+
+  .current-score {
+    font-size: 2rem;
+  }
+
+  .dice {
+    height: 6rem;
+  }
+
+  .btn--roll,
+  .btn--hold {
+    width: 48%;
+    font-size: 1rem;
+    padding: 0.8rem 1rem;
+    bottom: 6.8rem;
+  }
+
+  .btn--new {
+    width: 85%;
+    padding: 1rem;
+    font-size: 1.1rem;
+  }
+
+  .btn--rules {
+    width: 48px;
+    height: 48px;
+    font-size: 1.5rem;
+  }
+
+  .rules-title {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .rules-list {
+    font-size: 1.1rem;
+  }
+
+  .rules-list li {
+    margin-bottom: 0.6rem;
+    padding-left: 1.8rem;
+  }
+
+  .winning-score {
+    font-size: 1.2rem;
+    padding: 1rem 0.8rem;
+  }
+}
